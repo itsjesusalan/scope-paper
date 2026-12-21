@@ -73,30 +73,46 @@ similarity patterns, consistent with the growing use of SMILES as
 input for transformer-based molecular language models \cite{ross2022large}.
 
 The present work extends the compression-based molecular
-classification paradigm in four specific directions. First, SCoPE
-aggregates signals from three complementary lossless compression
-algorithms (gzip, zlib, bz2), each exploiting distinct statistical
-regularities in SMILES. Second, instead of direct pairwise NCD
-lookup for kNN classification, SCoPE constructs a centroid-based
-geometric representation of each candidate class in the
-dissimilarity matrix space, providing a more stable class signature
-for small support sets. Third, \revmod{SCoPE exposes a family of three compression-based
+classification paradigm in five specific directions. First, SCoPE
+aggregates signals from \revmod{several lossless compressors (gzip, zlib
+and bz2 in the experiments reported here)}, each exploiting distinct
+statistical regularities in SMILES. \revmod{Second, instead of a direct
+pairwise NCD lookup for kNN classification, SCoPE rescales every
+query--support dissimilarity against the dissimilarity of the query with
+itself, $d(q,q)$. This self-reference absorbs the overhead that a
+compressor incurs on each particular query, so that a score of zero
+means ``as close to the query as the query is to itself'' and scores
+become comparable across queries of different length and composition.}
+Third, \revmod{SCoPE exposes a family of three compression-based
 dissimilarity measures---NCD, the CDM \cite{keogh2007compression} and the
 Chen--Li Metric \cite{chen1999compression,li2001information}---to model
 selection, rather than committing \textit{a priori} to NCD as earlier
-compression-based classifiers do}. Fourth, SCoPE applies \revmod{the product of the
-Euclidean and cosine distances} to the centroid--query comparison and
-resolves the final prediction by majority voting \revmod{over the base
-classifiers indexed by compressor--metric pairs}. The complete
+compression-based classifiers do}. \revmod{Fourth, SCoPE treats every
+combination of compressor, dissimilarity metric and support sample as an
+independent base predictor that votes for the class with the lowest
+normalised score; the class with most votes is predicted, ties between
+classes are resolved with inverse-score weights, and the resulting vote
+shares serve as a probability-like output for threshold-free metrics such
+as AUC-ROC. Fifth, the compressor--metric configuration and the
+support-set size are selected exclusively on a held-out search split,
+ranking candidates by the Matthews correlation coefficient minus its
+stratified jackknife standard error, so that the reported test
+performance is never used for model selection.} The complete
 implementation is publicly available at
-\url{https://github.com/unlikeghost/ScOPE}.
+\revmod{\url{https://github.com/itsjesusalan/SCoPE-V2}}.
+
+\revmod{We evaluate SCoPE on three MoleculeNet benchmarks
+\cite{wu2018moleculenet}---ClinTox, BBBP and BACE---under a 70\% test and
+30\% search protocol, with fixed support sizes from 3 to 20 molecules per
+class and a variable-size setting. Under this protocol the search split
+selects $k=20$ for all three datasets, and SCoPE reaches a test AUC-ROC of
+0.965 on ClinTox, 0.825 on BBBP and 0.638 on BACE without any
+gradient-based parameter optimisation.}
 
 The remainder of this paper is organised as follows.
 Section~\ref{sec:methods} provides a full formal description of the
-SCoPE pipeline. Section~\ref{sec:results} presents experimental
-results, ablation studies, and a \emph{protocol-aware} comparative
-analysis against ten related methods---an aspect that we treat
-with particular care to avoid the misrepresentations that arise when
-results from incompatible evaluation protocols are placed in the
-same table without qualification. Section~\ref{sec:conclusion}
+SCoPE pipeline \revmod{and of the experimental protocol}.
+Section~\ref{sec:results} presents \revmod{the experimental results across
+support-set sizes and an ablation study of the choice of compressor and
+dissimilarity metric}. Section~\ref{sec:conclusion}
 summarises the main findings.

@@ -1,170 +1,93 @@
 \section{Methodology}\label{sec:methods}
-
-\subsection{Theoretical Foundations}\label{subsec:theory}
-
-The Kolmogorov complexity $K(x)$ is defined as the length of the
-shortest program that produces the binary string $x$ on a Universal
-Turing machine \cite{li2004similarity}. Because $K(x)$ is uncomputable,
-practical applications approximate it via lossless compression.
-The Normalized Information Distance (NID) \cite{li2004similarity} is
-
-\begin{equation}
-  \mathrm{NID}(x,y)
-  = \frac{\max\bigl\{K(x\mid y),\,K(y\mid x)\bigr\}}
-         {\max\bigl\{K(x),\,K(y)\bigr\}},
-  \label{eq:nid}
-\end{equation}
-
-\noindent where $x$ and $y$ are arbitrary binary strings;
-$K(x \mid y)$ is the conditional Kolmogorov complexity of $x$
-given $y$ (length of the shortest program producing $x$ with $y$
-as auxiliary input); $K(y \mid x)$ is defined symmetrically; and
-$\max\{K(x), K(y)\}$ normalises the distance to $[0,1]$.
-
-Its computable approximation, the Normalized Compression Distance
-(NCD) \cite{cilibrasi2005clustering}, replaces $K$ with the output length $C_z(\cdot)$
-of lossless compressor $z$:
-
-\begin{equation}
-  \mathrm{NCD}_z(x,y)
-  = \frac{C_z(xy) - \min\bigl\{C_z(x),\,C_z(y)\bigr\}}
-         {\max\bigl\{C_z(x),\,C_z(y)\bigr\}},
-  \label{eq:ncd}
-\end{equation}
-
-\noindent where $xy$ is the concatenation of strings $x$ and $y$;
-$C_z(x)$ and $C_z(y)$ are their individually compressed lengths
-(bytes) under algorithm $z \in \mathcal{Z} = \{\texttt{gzip},
-\texttt{zlib}, \texttt{bz2}\}$; $C_z(xy)$ is the joint compressed
-length; and $\mathrm{NCD}_z \in [0,1+\varepsilon]$ with
-$\varepsilon \to 0$ as compressor quality improves \cite{cilibrasi2005clustering}.
-
-The Compression-based Dissimilarity Measure (CDM) \cite{keogh2007compression}
-provides a complementary formulation:
-
-\begin{equation}
-  \mathrm{CDM}_z(x,y)
-  = \frac{C_z(xy)}{C_z(x) + C_z(y)},
-  \label{eq:cdm}
-\end{equation}
-
-\noindent where all symbols are as in Eq.~\eqref{eq:ncd}. NCD
-emphasises marginal compression gain, whereas CDM expresses the
-ratio of joint to summed compressed lengths: two metrics that
-capture complementary aspects of informational overlap.
-
-\revmod{The third measure was introduced by Chen et
-al.~\cite{chen1999compression} and shown to be a metric, up to minor
-deviations, by Li et al.~\cite{li2001information}; we refer to it as the
-Chen--Li Metric (CLM) following Sculley and
-Brodley~\cite{sculley2006compression}}:
-
-\begin{equation}
-  \mathrm{CLM}_z(x,y)
-  = 1 - \frac{C_z(x) - C_z(x \mid y)}{C_z(xy)},
-  \label{eq:clm}
-\end{equation}
-
-\noindent \revmod{where $C_z(x \mid y)$ denotes the compressed length of $x$
-with $y$ supplied as auxiliary input. Off-the-shelf compressors expose no
-conditional mode, so we adopt the standard substitution
-$C_z(x \mid y) \approx C_z(xy) - C_z(y)$
-\cite{sculley2006compression,cilibrasi2005clustering}, under which}
-
-\begin{equation}
-  \mathrm{CLM}_z(x,y)
-  = 1 - \frac{C_z(x) + C_z(y) - C_z(xy)}{C_z(xy)}
-  = 2 - \frac{1}{\mathrm{CDM}_z(x,y)},
-  \label{eq:clmapprox}
-\end{equation}
-
-\noindent \revmod{the numerator of the central expression quantifying the
-information shared by the two strings as the residual between their summed and
-their joint compressed lengths, normalised by the joint length;
-$\mathrm{CLM}_z \in [0,1]$ whenever $\mathrm{CDM}_z \geq 1/2$, which holds for
-the three compressors considered here.}
-
-\revmod{The identity on the right of Eq.~\eqref{eq:clmapprox} bears directly on
-how the ensemble should be interpreted. Under the off-the-shelf approximation,
-CLM is an order-preserving reparametrisation of CDM, so both rank any set of
-string pairs identically and carry no information that is complementary between
-them. The two are nonetheless not interchangeable within SCoPE: the centroid of
-Eq.~\eqref{eq:centroid} averages matrix entries before the distance of
-Eq.~\eqref{eq:combined} is evaluated, and neither the arithmetic mean nor the
-Euclidean and cosine factors are invariant under a non-affine monotone
-rescaling. Any disagreement between the CDM and the CLM channel is therefore
-geometric rather than informational in origin, a distinction examined in
-Section~\ref{subsec:ablation}. NCD normalises instead by the larger of the two
-individual compressed lengths and is not a monotone function of either measure.
-The full family $\mathcal{M} = \{\mathrm{NCD}, \mathrm{CDM}, \mathrm{CLM}\}$ is
-exposed to the search procedure, which selects a subset per dataset on the
-search split.}
-
 \subsection{Pipeline Overview}\label{subsec:pipeline}
 
-The SCoPE prediction pipeline comprises four sequential stages:
-(1) support-set construction; (2) dissimilarity matrix computation;
-(3) geometric feature extraction and distance scoring;
-(4) ensemble voting.
+\revmod{The SCoPE prediction pipeline comprises four sequential stages:
+(1) support-set construction; (2) dissimilarity computation against the query;
+(3) self-referenced scoring; and (4) ensemble voting. No stage involves
+parameter fitting: given a query and a support set, the prediction is a
+deterministic function of compressed lengths.}
 
 \subsection{Stage 1: Support-Set Construction}\label{subsec:stage1}
 
 Let $\mathcal{D} = \{(m_i, y_i)\}_{i=1}^{N}$ with $m_i$ a
 \revmod{SMILES string (without canonicalisation)} and
-$y_i \in \{0,1\}$. A support set
-$\mathcal{S}_c$ for candidate class $c \in \{0,1\}$ is drawn from
-the 30\% search partition:
+$y_i \in \{0,1\}$. \revmod{For a query $m_q$ drawn from a partition
+$\mathcal{I}$, a support set $\mathcal{S}_c$ is drawn for each candidate class
+$c \in \{0,1\}$ from that same partition,}
 
 \begin{equation}
   \mathcal{S}_c = \bigl\{m_j : y_j = c,\;
-                 j \in \mathcal{I}_{\mathrm{search}}\bigr\},
+                 j \in \mathcal{I} \setminus \{q\}\bigr\},
   \quad |\mathcal{S}_c| = k,
   \label{eq:support}
 \end{equation}
 
-\noindent where $k$ is selected via grid search on the search split
-and $\mathcal{I}_{\mathrm{search}}$ is the index set of the search
-partition. \revmod{Self-comparison entries---the diagonal elements of the
-pairwise matrix, where a string is compared with itself---are always
-retained. Consequently, every row of the dissimilarity matrices defined
-below contains $k+1$ comparison entries (the $k$ support strings and the
-query), and the feature dimensionality is fixed to $k+1$ in all
-experiments; this choice is not treated as a hyperparameter and is not
-explored by the search procedure.}
+\noindent \revmod{where the $k$ members of each class are sampled uniformly
+without replacement by a random number generator seeded independently for every
+query, and the query itself is excluded from both support sets. Support sets are
+thus class-balanced by construction and are resampled per query rather than
+shared across the partition; the common value of $k$ is bounded above by
+$\min_c |\{j \in \mathcal{I} : y_j = c\}| - 1$. Queries of the search split draw
+their supports from the search split and queries of the test split from the test
+split, so that no test prediction is conditioned on search-split molecules.
+Within a query, $k$ is the only quantity governing the size of the
+representation: Stage 2 produces exactly $k$ comparisons per class and channel,
+and the self-comparison of the query, which supplies the reference value of
+Stage 3, is computed once rather than per support.}
 
-\subsection{Stage 2: Dissimilarity Matrix Computation}\label{subsec:stage2}
+\subsection{Stage 2: Dissimilarity Computation}\label{subsec:stage2}
 
-For each class $c$, compressor $z$, and metric
-$d \in \mathcal{M}$, a matrix
-\revmod{$\mathbf{M}^{(z,d)}_c \in
-\mathbb{R}^{(k+1)\times (k+1)}$} is
-computed over $\hat{\mathcal{S}}_c = \mathcal{S}_c \cup \{m_q\}$,
-\revmod{so that the matrix has $k+1$ rows---one per support string plus
-the query---and $k+1$ columns, one per element of
-$\hat{\mathcal{S}}_c$, including the diagonal self-comparisons}:
+\revmod{For each compressor $z \in \mathcal{Z}$ and metric
+$d \in \mathcal{M}$---jointly referred to as a \emph{channel} $(z,d)$---two
+quantities are computed. The first is the self-reference of the query,}
 
 \begin{equation}
-  \left[\mathbf{M}^{(z,d)}_c\right]_{ij}
-  = d_z(s_i,\, s_j),
-  \quad s_i,\, s_j \in \hat{\mathcal{S}}_c,
-  \label{eq:matrix}
+  b^{(z,d)} = d_z(m_q,\, m_q),
+  \label{eq:base}
 \end{equation}
 
-\noindent where $d_z$ is \revmod{one of} $\mathrm{NCD}_z$, $\mathrm{CDM}_z$, \revmod{or $\mathrm{CLM}_z$};
-$s_i, s_j$ are SMILES strings indexed $1$ to $k+1$; index
-$k+1$ is reserved for $m_q$; \revmod{and the self-comparison entries
-($i = j$) are retained}. The complete set
-of matrices is
+\noindent \revmod{a single value per channel that records the overhead the
+compressor incurs on that particular query. The second is, for each class $c$,
+the vector of query--support dissimilarities}
 
 \begin{equation}
-  \mathbb{M}_c = \bigl\{\mathbf{M}^{(z,d)}_c :\;
-                z \in \mathcal{Z},\;
-                d \in \mathcal{M}\bigr\},
+  \boldsymbol{\delta}^{(z,d)}_c
+  = \bigl[\,d_z(s^{(c)}_1,\, m_q),\;\dots,\;
+            d_z(s^{(c)}_k,\, m_q)\,\bigr]
+  \;\in\; \mathbb{R}^{k},
+  \label{eq:delta}
+\end{equation}
+
+\noindent \revmod{where $s^{(c)}_1,\dots,s^{(c)}_k$ are the members of
+$\mathcal{S}_c$ ordered by decreasing string length, so that position $i$ refers
+to supports of comparable length across classes, and $d_z$ is one of
+$\mathrm{NCD}_z$, $\mathrm{CDM}_z$ or $\mathrm{CLM}_z$. The complete
+representation of a query is therefore the collection}
+
+\begin{equation}
+  \mathbb{D}
+  = \bigl\{\, b^{(z,d)},\;
+      \boldsymbol{\delta}^{(z,d)}_c \;:\;
+      z \in \mathcal{Z},\; d \in \mathcal{M},\; c \in \{0,1\} \,\bigr\},
   \label{eq:matrixset}
 \end{equation}
 
-yielding $|\mathcal{Z}| \times |\mathcal{M}|$ matrices per class per
-query.
+\noindent \revmod{that is, $|\mathcal{Z}| \times |\mathcal{M}|$ reference values
+and $|\mathcal{Z}| \times |\mathcal{M}| \times 2$ vectors of length $k$. No
+support--support comparison enters the prediction; the mean pairwise
+dissimilarity within each support set,}
+
+\begin{equation}
+  \bar{\sigma}^{(z,d)}_c
+  = \binom{k}{2}^{-1}
+    \sum_{1 \leq i < j \leq k} d_z\bigl(s^{(c)}_i,\, s^{(c)}_j\bigr),
+  \label{eq:sigma}
+\end{equation}
+
+\noindent \revmod{is computed and reported as a descriptor of intra-class spread
+but is not used by the decision rule. Compressed lengths are memoised across
+queries and supports, so each distinct string and each distinct concatenation is
+compressed only once.}
 gzip and zlib implement Lempel-Ziv-77 coding (short-range pattern
 matching); bz2 applies Burrows-Wheeler block sorting followed by
 Huffman coding, capturing long-range SMILES dependencies
@@ -172,124 +95,122 @@ unavailable to Lempel-Ziv schemes \cite{keogh2007compression}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\columnwidth]{images/workflow/dm.png}
-    \caption{Overview of the dissimilarity matrix computation stage in SCoPE. The process illustrates the separation of query and class SMILES strings, the construction of the combined support-query matrices, and the pairwise evaluation across compressors ($C$) and metrics ($M$).}
+    \includegraphics[width=1\columnwidth]{images/workflow/dm.png}
+    \caption{\revmod{Dissimilarity computation stage. The query is compared with
+    itself once, yielding the reference $b^{(z,d)}$, and with each member of the
+    support set of every class, yielding one vector
+    $\boldsymbol{\delta}^{(z,d)}_c$ of length $k$ per class and channel. Every
+    comparison is evaluated for each compressor $(C)$ and each dissimilarity
+    metric $(M)$.}}
     \label{fig:dissimilarity_matrix}
 \end{figure}
 
-\subsection{Stage 3: Geometric Feature Extraction}\label{subsec:stage3}
+\subsection{Stage 3: Self-Referenced Scoring}\label{subsec:stage3}
 
-The support centroid is the mean row vector over the $k$ support
-members:
-
-\begin{equation}
-  \boldsymbol{\mu}_c^{(z,d)}
-  = \frac{1}{k}\sum_{i=1}^{k} \mathbf{M}^{(z,d)}_c[i,\,:],
-  \label{eq:centroid}
-\end{equation}
-
-\noindent where $\mathbf{M}^{(z,d)}_c[i,\,:]$ is the $i$-th row
-\revmod{(dimension $k+1$)}; and $\boldsymbol{\mu}_c^{(z,d)} \in
-\revmod{\mathbb{R}^{k+1}}$ encodes the mean dissimilarity profile of class
-$c$. The query feature vector is
+\revmod{Raw dissimilarities are not comparable across queries, since each query
+carries its own compression overhead. Every entry of
+Eq.~\eqref{eq:delta} is therefore rescaled against the reference of
+Eq.~\eqref{eq:base},}
 
 \begin{equation}
-  \mathbf{q}_c^{(z,d)}
-  = \mathbf{M}^{(z,d)}_c[k+1,\,:],
-  \label{eq:query}
+  \rho^{(z,d)}_{c,i}
+  = \left|\,
+      \frac{\delta^{(z,d)}_{c,i} - b^{(z,d)}}
+           {1 - b^{(z,d)}}
+    \,\right|,
+  \qquad i = 1,\dots,k,
+  \label{eq:score}
 \end{equation}
 
-\noindent where $k+1$ is the reserved query index, and
-$\mathbf{q}_c^{(z,d)} \in \revmod{\mathbb{R}^{k+1}}$ encodes the
-dissimilarity of $m_q$ to \revmod{every element of the augmented support set (including itself)}.
-\revmod{Two distance factors are computed from these vectors and
-combined multiplicatively into the scoring distance;}
-the individual factors are then collapsed into the product
-(Eq.~\eqref{eq:combined}):
+\noindent \revmod{so that $\rho = 0$ denotes a support as close to the query as
+the query is to itself, and larger values denote greater informational
+divergence. The affine map is common to the two classes within a channel, hence
+it does not alter which class a channel favours; its role is to place scores of
+different queries, compressors and metrics on a common scale, and the absolute
+value makes the score a two-sided deviation from the self-reference rather than a
+signed difference. Each triple}
 
-\paragraph{Euclidean distance}
 \begin{equation}
-  d_{\mathrm{E}}(\boldsymbol{\mu},\mathbf{q})
-  = \|\boldsymbol{\mu} - \mathbf{q}\|_2
-  = \sqrt{\sum_{l=1}^{\revmod{k+1}}(\mu_l - q_l)^2},
-  \label{eq:euclidean}
+  p = (z,\, d,\, i)
+  \;\in\;
+  \mathcal{P} = \mathcal{Z}' \times \mathcal{M}' \times \{1,\dots,k\},
+  \qquad
+  P = |\mathcal{Z}'|\,|\mathcal{M}'|\,k,
+  \label{eq:predictors}
 \end{equation}
-where $\mu_l, q_l$ are the $l$-th components and the sum runs over
-all dimensions of the feature vectors. Euclidean distance is sensitive to absolute
-magnitude differences.
 
-\paragraph{Cosine distance}
-\begin{equation}
-  d_{\mathrm{C}}(\boldsymbol{\mu},\mathbf{q})
-  = 1 - \frac{\boldsymbol{\mu} \cdot \mathbf{q}}
-             {\|\boldsymbol{\mu}\|_2\,\|\mathbf{q}\|_2},
-  \label{eq:cosine}
-\end{equation}
-where $\boldsymbol{\mu} \cdot \mathbf{q}$ is the inner product and
-$\|\cdot\|_2$ is the Euclidean norm. Cosine distance captures
-angular separation independently of vector magnitudes, providing
-invariance to compression-ratio differences across molecule sizes.
-
-\paragraph{Combined distance}
-\begin{equation}
-  d_{\mathrm{X}}(\boldsymbol{\mu},\mathbf{q})
-  = d_{\mathrm{E}}(\boldsymbol{\mu},\mathbf{q})
-    \times
-    d_{\mathrm{C}}(\boldsymbol{\mu},\mathbf{q}),
-  \label{eq:combined}
-\end{equation}
-where $d_{\mathrm{E}}$ and $d_{\mathrm{C}}$ are as in
-Eqs.~\eqref{eq:euclidean} and \eqref{eq:cosine}. The product
-amplifies consensus: when both metrics simultaneously assign low
-distance to a class, $d_{\mathrm{X}}$ is especially small;
-disagreement penalises the product, encoding an implicit confidence
-requirement.
+\noindent \revmod{where $\mathcal{Z}' \subseteq \mathcal{Z}$ and
+$\mathcal{M}' \subseteq \mathcal{M}$ are the subsets returned by the search
+procedure of Section~\ref{subsec:params}, then constitutes an independent base
+predictor characterised by one score per class, $\rho_p(c)$. A configuration
+with two compressors, two metrics and $k = 10$ supports per class thus yields
+$P = 40$ predictors. The support position $i$ is retained as a predictor index
+rather than averaged over, so that a single atypical support perturbs one
+predictor instead of displacing a class-level summary.}
 
 \subsection{Stage 4: Ensemble Voting}\label{subsec:stage4}
 
-For each compressor--metric pair $(z, d)$, a base classifier votes
-\revmod{on the combined distance} $d_{\mathrm{X}}$
-(Eq.~\eqref{eq:combined}):
+\revmod{Each predictor votes for the class it scores lowest. Writing
+$A_p = \arg\min_{c} \rho_p(c)$ for its set of minimisers, the vote of predictor
+$p$ is distributed as}
 
 \begin{equation}
-  v^{(z,d)}
-  = \underset{c\,\in\,\{0,1\}}{\arg\min}\;
-    d_{\mathrm{X}}\!\left(\boldsymbol{\mu}_c^{(z,d)},\;
-               \mathbf{q}_c^{(z,d)}\right),
+  v_p(c)
+  = \frac{\mathbf{1}\bigl[c \in A_p\bigr]}{|A_p|},
+  \qquad
+  V(c) = \sum_{p \in \mathcal{P}} v_p(c),
   \label{eq:vote}
 \end{equation}
 
-\noindent where $v^{(z,d)} \in \{0,1\}$ selects the class whose
-centroid is closest to the query under that compressor--metric
-combination. \revmod{Note that the Euclidean and cosine distances are
-computed internally, but the decision rests exclusively on their
-product}; no base classifier votes on either factor independently.
-\revmod{A configuration activates the subsets
-$\mathcal{Z}' \subseteq \mathcal{Z}$ and
-$\mathcal{M}' \subseteq \mathcal{M}$ returned by the search procedure of
-Section~\ref{subsec:params}, so that $|\mathcal{Z}'| \times
-|\mathcal{M}'|$ base votes are produced.} The
-final prediction is
+\noindent \revmod{where $\mathbf{1}[\cdot]$ is the indicator function, so that a
+predictor which cannot separate the classes splits its vote equally among them
+instead of being resolved arbitrarily. The prediction is the class with the
+largest aggregate,}
 
 \begin{equation}
   \hat{y}_q
-  = \underset{c\,\in\,\{0,1\}}{\arg\max}\;
-    \sum_{z \in \mathcal{Z}'}\;\sum_{d \in \mathcal{M}'}
-    \mathbf{1}\!\left[v^{(z,d)} = c\right],
+  = \underset{c\,\in\,\{0,1\}}{\arg\max}\; V(c),
+  \qquad
+  \pi(c) = \frac{V(c)}{P},
   \label{eq:majority}
 \end{equation}
 
-\noindent where $\mathbf{1}[\cdot]$ is the indicator function and
-the double sum aggregates \revmod{the $|\mathcal{Z}'| \times
-|\mathcal{M}'|$ active votes}. \revmod{In ties, the smallest class index is
-selected, consistent with the \texttt{argmax} over the vote-count
-vector.}
+\noindent \revmod{with $\pi(c)$ the share of the votes received by class $c$.
+Because $\sum_c \pi(c) = 1$, the vote share is used directly as the continuous
+output required by threshold-free metrics such as AUC-ROC, without calibration
+or any auxiliary scoring function.}
+
+\revmod{When two or more classes attain the maximum of Eq.~\eqref{eq:majority},
+the tie is resolved by inverse-score weighting rather than by an arbitrary
+convention on class indices. For every predictor the reciprocals of its scores
+are normalised into a distribution over classes and averaged across predictors,}
+
+\begin{equation}
+  \bar{w}(c)
+  = \frac{1}{P} \sum_{p \in \mathcal{P}}
+    \frac{\bigl[\max(\rho_p(c),\,\epsilon)\bigr]^{-1}}
+         {\sum_{c'} \bigl[\max(\rho_p(c'),\,\epsilon)\bigr]^{-1}},
+  \qquad \epsilon = 10^{-12},
+  \label{eq:tiebreak}
+\end{equation}
+
+\noindent \revmod{and the tied class with the largest $\bar{w}$ is returned, with
+$\bar{w}$ replacing $\pi$ as the reported vote share for that query. The clamp
+$\epsilon$ guards the reciprocal of a score that is exactly zero, which arises
+when a support is compressed jointly with the query as efficiently as the query
+is with itself. Unlike the vote count, $\bar{w}$ responds to the magnitude of
+the scores and not only to their ordering, so it discriminates between classes
+that the majority rule leaves indistinguishable.}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\columnwidth]{images/workflow/prediction.png}
-    \caption{Geometric feature extraction and ensemble voting pipeline. Upper and middle sections depict the extraction of class centroids ($\mu$) and query vectors ($q$), alongside the combined Euclidean and cosine distance scoring. The bottom section illustrates the $\text{ArgMin}$ selection, bit/vote counting, and final majority-vote class prediction.}
-    \label{fig:scope_workflow}
+    \includegraphics[width=1\columnwidth]{images/workflow/prediction.png}
+    \caption{\revmod{Scoring and ensemble voting. Panel (a) shows the
+    dissimilarities of Stage 2; panel (b), the rescaling of each query--support
+    dissimilarity against the self-reference $b^{(z,d)}$ and the resulting score
+    of every compressor--metric--support predictor; and panel (c), the
+    $\text{ArgMin}$ selection, the vote count, and the final majority-vote class
+    prediction.}}\label{fig:scope_workflow}
 \end{figure}
 
 \subsection{Parameter Search and Experimental Protocol}\label{subsec:params}
@@ -297,34 +218,40 @@ vector.}
 \revmod{The exhaustive grid search optimises two hyperparameters: the
 active compressor subset $\mathcal{Z}' \subseteq \mathcal{Z}$ and the
 active metric subset $\mathcal{M}' \subseteq \mathcal{M}$, both
-constrained to be non-empty; the self-comparison setting is held fixed
-(see Section~\ref{subsec:stage1}). A configuration thus activates
-$|\mathcal{Z}'| \times |\mathcal{M}'|$ compressor--metric channels,
-each of which contributes one base classifier that votes according to
-Eq.~\eqref{eq:vote}, the final prediction being resolved by majority
-voting over the active channels (Eq.~\eqref{eq:majority}). A
-configuration may therefore reduce to a single channel or combine up to
-nine. Since $\mathcal{Z}$ and $\mathcal{M}$ each admit seven non-empty
-subsets, the search enumerates $7 \times 7 = 49$ candidate
+constrained to be non-empty. A configuration thus activates
+$|\mathcal{Z}'| \times |\mathcal{M}'|$ channels, each contributing $k$ base
+predictors to the vote of Eq.~\eqref{eq:vote}, for a total of $P$ predictors as
+given by Eq.~\eqref{eq:predictors}. A configuration may therefore reduce to a
+single channel or combine up to nine. Since $\mathcal{Z}$ and $\mathcal{M}$ each
+admit seven non-empty subsets, the search enumerates $7 \times 7 = 49$ candidate
 configurations per support-set protocol.}
 
 \revmod{Each configuration is evaluated under two protocols governing the
 support-set size $k$. In the \emph{fixed} protocol, $k$ is held
 constant across all queries and takes one of the values in
 $\{3, 5, 8, 10, 15, 17, 20\}$. In the \emph{variable} protocol,
-designed to assess robustness under non-stationary conditions, $k$
-is randomly sampled from the integer range $[3, 20]$ independently
-for each query, allowing the number of support examples to vary
-across queries.}
+designed to assess robustness under non-stationary conditions, the
+queries of a partition are assigned support-set sizes from a balanced
+enumeration of the integers in $[3, 20]$, shuffled before assignment, so that
+every size occurs with approximately equal frequency and $k$ varies from one
+query to the next within a single run. Eight support-set protocols---seven fixed
+and one variable---are therefore evaluated per dataset, each with its own grid of
+49 configurations.}
 
-\revmod{The optimization objective is balanced accuracy on the 30\% search
-split, averaged over five stratified folds. The best-performing
-configuration is subsequently evaluated on the 70\% test split,
-which remains strictly isolated from the model-selection process.
-Under the variable protocol, the support-set size for each test
-query is also independently sampled from the same range, ensuring
-that the test evaluation follows the same variability assumption
-without reusing the search-split samples.}
+\revmod{Model selection is carried out entirely on the 30\% search split. A
+candidate is first scored on the whole split, the objective being the Matthews
+correlation coefficient for ClinTox and BBBP and AUC-ROC for BACE, whose
+class-vote distribution makes a threshold-free criterion the more informative
+choice. The stability of that score is then estimated by a delete-a-group
+jackknife: the split is partitioned into five stratified groups, the objective is
+recomputed on the five replicates obtained by removing one group at a time, and
+the standard error is taken as $\mathrm{SE} = \sqrt{n_g - 1}\,\hat{s}$ with
+$n_g = 5$ and $\hat{s}$ the population standard deviation of the replicate
+scores. Candidates are ranked by $\text{objective} - \mathrm{SE}$, which favours
+configurations that are both strong and stable, and the same criterion applied
+across the eight protocols selects the support-set size reported for each
+dataset. Only the winning configuration is evaluated on the 70\% test split,
+which takes no part in model selection.}
 
 \revmod{Finally, the experiments use a random (non-scaffold) 70/30
 partition. Comparisons with methods based on scaffold splits or
@@ -348,8 +275,11 @@ annotation inconsistencies \cite{martins2012bayesian}. \textbf{BACE} \cite{subra
 contains 1,513 compounds with binary BACE-1 binding inhibition
 \revmod{labels; the binary activity label (Class) is used as target.
 All molecules are represented by the SMILES strings} \cite{weininger1988smiles}
-\revmod{without further canonicalisation, sanitisation, or
-featurisation.}
+\revmod{exactly as distributed by MoleculeNet, without canonicalisation,
+sanitisation, or featurisation.}
 
-\revadd{As preprocessing, the loading stage ignores SMILES strings
-shorter than 30 characters before the 70/30 test/search partition.}
+\revadd{As preprocessing, SMILES strings shorter than 30 characters and
+duplicate strings are removed, and the target labels of each dataset are
+remapped to consecutive integers in order of first appearance; the resulting set
+is then partitioned once, with stratification, into the 70\% test and 30\% search
+splits used throughout.}
