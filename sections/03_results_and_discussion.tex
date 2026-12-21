@@ -3,35 +3,36 @@
 \subsection{SCoPE Classification Performance}\label{subsec:perf}
 
 Table~\ref{tab:scope_results} reports the test performance of SCoPE on the three
-benchmarks under the 70/30 test/search protocol. For each dataset two settings
-are listed: the fixed support-set size $k$ attaining the highest test AUC-ROC,
-and the \texttt{variable} setting, in which the support size is resampled
-uniformly from $\{3,\dots,20\}$ for every query. Across the three best
-configurations the mean test AUC-ROC amounts to 0.750. This mean, however,
-conceals a spread of 0.340 between the strongest (ClinTox, 0.918) and the
-weakest (BACE, 0.578) benchmark; the origin of that spread, rather than the
+benchmarks under the 70/30 test/search protocol. \revmod{For each dataset two
+settings are listed: the support-set size $k$ selected on the search split by
+the criterion of Section~\ref{subsec:params}, which is $k=20$ on all three
+benchmarks, and the \texttt{variable} setting, in which the support size varies
+from query to query. Across the three selected configurations the mean test
+AUC-ROC amounts to 0.809. This mean, however, conceals a spread of 0.327
+between the strongest (ClinTox, 0.965) and the weakest (BACE, 0.638)
+benchmark}; the origin of that spread, rather than the
 aggregate, is the subject of the present section.
 
 \begin{table}[!htb]
 \caption{SCoPE classification performance under the 70\% test /
 30\% search protocol (random partition, no scaffold stratification).
-$k$ is the support-set size of the best test-set configuration
-observed per dataset (highest test AUC-ROC); Var.: \texttt{variable} support-set
-size ($k\in\{3,\dots,20\}$ sampled per query). AUC-ROC: area under the
+\revmod{$k$ is the support-set size selected on the search split, never on the
+test split}; Var.: \texttt{variable} support-set
+size ($k\in\{3,\dots,20\}$ varying per query). AUC-ROC: area under the
 ROC curve; F1: macro F1-score; Bal.-Acc.: balanced accuracy; MCC:
 Matthews correlation coefficient.}\label{tab:scope_results}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 Dataset & $k$ & AUC-ROC & F1 & Bal.-Acc. & MCC \\
 \midrule
-ClinTox & 20   & 0.918 & 0.731 & 0.841 & 0.507 \\
-        & Var. & 0.905 & 0.713 & 0.855 & 0.494 \\
+ClinTox & 20   & 0.965 & 0.740 & 0.895 & 0.552 \\
+        & Var. & 0.948 & 0.727 & 0.901 & 0.542 \\
 \midrule
-BACE    &  3   & 0.578 & 0.572 & 0.575 & 0.150 \\
-        & Var. & 0.533 & 0.532 & 0.533 & 0.065 \\
+BACE    & 20   & 0.638 & 0.588 & 0.599 & 0.202 \\
+        & Var. & 0.627 & 0.584 & 0.587 & 0.173 \\
 \midrule
-BBBP    & 10   & 0.755 & 0.697 & 0.737 & 0.424 \\
-        & Var. & 0.728 & 0.686 & 0.728 & 0.406 \\
+BBBP    & 20   & 0.825 & 0.746 & 0.741 & 0.492 \\
+        & Var. & 0.792 & 0.714 & 0.736 & 0.438 \\
 \botrule
 \end{tabular}
 \end{table}
@@ -43,73 +44,77 @@ which positive instances account for 8.2\% (ClinTox), 25.2\% (BBBP) and 54.2\%
 (BACE) of the examples. The relevant reference on ClinTox is therefore not the
 raw accuracy but the trivial majority-class predictor, which attains 91.8\%
 accuracy on this partition while recovering no toxic compound whatsoever. SCoPE
-instead reaches a sensitivity of 0.789 at a specificity of 0.893, thereby
-recovering 56 of the 71 toxic compounds; the ensemble consequently extracts a
-genuine minority-class signal rather than exploiting the skew of the labels.
+instead reaches a \revmod{sensitivity of 0.915 at a specificity of 0.874,
+thereby recovering 65 of the 71 toxic compounds}; the ensemble consequently
+extracts a genuine minority-class signal rather than exploiting the skew of the
+labels.
 
 This asymmetry also accounts for the divergence between the
 threshold-independent and the threshold-dependent metrics on ClinTox. The
-AUC-ROC (0.918) and the balanced accuracy (0.841) average the two
+\revmod{AUC-ROC (0.965) and the balanced accuracy (0.895)} average the two
 class-conditional rates and are therefore dominated by the high sensitivity and
-specificity; the macro F1 (0.731) and the MCC (0.507), in contrast, incorporate
-the absolute number of misclassified negatives. The 85 false positives
-outnumber the 56 true positives, so that fewer than two in five compounds
-flagged as toxic are in fact toxic. Two considerations qualify this figure. First, the majority vote of
+specificity; the \revmod{macro F1 (0.740) and the MCC (0.552)}, in contrast,
+incorporate the absolute number of misclassified negatives. \revmod{The 100
+false positives outnumber the 65 true positives, so that fewer than two in five
+compounds flagged as toxic are in fact toxic.} Two considerations qualify this
+figure. First, the majority vote of
 Eq.~\eqref{eq:majority} fixes the operating point implicitly and exposes no
 decision threshold to be calibrated, so the threshold-dependent metrics
 characterise one uncalibrated operating point rather than the limit of the
-ranking, which the AUC-ROC of 0.918 shows to be informative. Second, the
+ranking, which \revmod{the AUC-ROC of 0.965} shows to be informative. Second, the
 position of this operating point along the sensitivity--specificity trade-off
-depends on $k$: across the fixed sizes of the sweep the sensitivity ranges from
-0.704 ($k=17$) to 0.944 ($k=10$, 67 of 71 toxic compounds recovered at a
-specificity of 0.828). A toxicity screen, in which an undetected toxic compound
+depends on $k$: \revmod{across the fixed sizes of the sweep the sensitivity
+ranges from 0.817 ($k=5$) to 0.944 ($k=8$ and $k=17$, 67 of 71 toxic compounds
+recovered, at specificities of 0.843 and 0.882 respectively)}. A toxicity
+screen, in which an undetected toxic compound
 is considerably more costly than a candidate flagged for further assay, would
-therefore favour the smaller support set at a moderate cost in AUC-ROC (0.886).
+therefore \revmod{favour $k=17$, which combines the highest sensitivity of the
+sweep with an AUC-ROC of 0.963, statistically indistinguishable from that of the
+selected configuration}.
 The discrepancy is thus a property of the class distribution under an 8.2\% positive
 rate rather than an indication of an unreliable ranking, a pattern shared by
 low-data approaches on imbalanced molecular
-benchmarks~\cite{zhang2024molfescue,wu2018moleculenet}. It
-also follows that the AUC-driven choice of $k$ does not dominate every metric
-across the ClinTox sweep: the best balanced accuracy (0.886) is obtained at
-$k=10$, the best macro F1 (0.748) at $k=17$ and the best MCC (0.531) at $k=8$,
-whereas the AUC-ROC at $k=20$ exceeds that at $k=8$ by only 0.004 (0.918
-against 0.913).
-Furthermore, the size selected on the search split is $k=5$ (CV balanced
-accuracy 0.946), for which the test AUC-ROC and MCC fall to 0.884 and 0.498,
-respectively. Table~\ref{tab:scope_results} should therefore be read as an upper
-reference for ClinTox, whereas for BACE ($k=3$) and BBBP ($k=10$) the best test
-size coincides with the best search size among the fixed sizes.
+benchmarks~\cite{zhang2024molfescue,wu2018moleculenet}. \revmod{It also follows
+that the search-driven choice of $k$ does not dominate every metric across the
+ClinTox sweep: the best balanced accuracy (0.913), macro F1 (0.757) and MCC
+(0.582) are obtained at $k=17$ and $k=15$ rather than at $k=20$, which is best
+on AUC-ROC alone and by a margin of 0.002 over $k=17$. Since the selection is
+made on the search split, where $k=20$ ranks first by a clear margin
+($0.581$ against $0.543$ for the runner-up on the MCC\,$-$\,SE criterion), this
+is an instance of the ordinary gap between selection and test performance rather
+than of selection on the test split.}
 
 The class distribution also clarifies the two weaker benchmarks. On BACE the
 positive class accounts for 54.2\% of the test instances, so the task is close to
 balanced and the baseline of an uninformed classifier is correspondingly high;
-an AUC-ROC of 0.578 with an MCC of 0.150 and a sensitivity of 0.533 therefore
+\revmod{an AUC-ROC of 0.638 with an MCC of 0.202 and a sensitivity of 0.488 at a
+specificity of 0.710} therefore
 indicates a weak but non-null signal rather than a systematic error. It
 nonetheless falls below the AUC-ROC of 0.73 reported for a compression-based
 nearest-neighbour classifier on the same benchmark under a random
 split~\cite{weinreich2025learning}, notwithstanding the differences between the
 two protocols. The compression signal alone, under random 70/30 splitting, is
 thus insufficient for this binding-affinity task. On BBBP, by
-contrast, an AUC-ROC of 0.755 combined with a specificity of 0.737 and a
-sensitivity of 0.738 indicates that SMILES string compression encodes a partial
+contrast, \revmod{an AUC-ROC of 0.825 combined with a specificity of 0.885 and a
+sensitivity of 0.597} indicates that SMILES string compression encodes a partial
 signal for blood-brain barrier penetration, a property governed by molecular
 size, polarity and hydrogen-bonding capacity, all of which manifest in SMILES
 character patterns~\cite{martins2012bayesian}.
 
 Figure~\ref{fig:classification_results} shows the evolution of the four test
-metrics across the support-set sizes of the sweep. The three datasets exhibit
-qualitatively different profiles. On ClinTox the AUC-ROC rises steeply between
-$k=3$ and $k=8$ (from 0.824 to 0.913); beyond $k=8$ it no longer increases
-monotonically but oscillates between 0.865 ($k=15$) and 0.918 ($k=20$), so that
-the gain from enlarging the support set is concentrated in its first
-increments. On BBBP the metrics fluctuate within a narrow band (test AUC-ROC
-between 0.688 at $k=3$ and 0.755 at $k=10$) with a shallow maximum at
-$k\in\{10,15\}$, whereas on BACE they decay towards chance as
-$k$ grows, with the MCC falling from 0.150 at $k=3$ to $-0.006$ at $k=17$.
-Consequently, enlarging the support set is beneficial only where the
-compression-based dissimilarity separates the classes in the first place; where
-it does not, additional support members dilute the centroid rather than refine
-it.
+metrics across the support-set sizes of the sweep. \revmod{The three datasets
+differ in the magnitude of the effect rather than in its direction: on all three
+the test AUC-ROC increases with $k$ over the range examined. On ClinTox it rises
+from 0.894 at $k=3$ to 0.938 at $k=8$, after which the gain flattens and the
+curve oscillates between 0.936 and 0.965, so that most of the benefit is
+concentrated in the first increments. On BBBP the rise is slower but more
+sustained, from 0.719 at $k=3$ to a maximum of 0.841 at $k=17$. On BACE the
+whole range is compressed into 0.055 of AUC-ROC, from 0.583 at $k=3$ to 0.638 at
+$k=17$ and $k=20$, and the MCC never exceeds 0.206. Enlarging the support set
+therefore helps wherever the compression-based dissimilarity separates the
+classes at all, but it cannot create a separation that the representation does
+not provide: on BACE the additional predictors accumulate without displacing the
+decision towards either class.}
 
 % Per-dataset test metrics across support-set sizes.
 \begin{figure}[H]
@@ -145,38 +150,37 @@ it.
     \label{fig:classification_results}
 \end{figure}
 
-The \texttt{variable} setting attains a lower test AUC-ROC than the best fixed
-size on all three datasets (0.905 against 0.918 on ClinTox, 0.533 against 0.578
-on BACE, and 0.728 against 0.755 on BBBP). On BBBP it is also inferior to the
-$k=10$ configuration on the remaining metrics, although its macro F1 (0.686) and
-MCC (0.406) lie within 0.02 of those of $k=10$ (0.697 and 0.424), which is
-consistent with the flat profile of that dataset in
-Figure~\ref{fig:classification_results}. On ClinTox the comparison is not
-uniform: its MCC (0.494) is lower than at $k=20$ (0.507), whereas its balanced
-accuracy is higher (0.855 against 0.841), because the \texttt{variable} setting
-operates at a higher sensitivity (0.845 against 0.789). In terms of ranking
+The \texttt{variable} setting attains a lower test AUC-ROC than \revmod{the
+selected fixed size on all three datasets (0.948 against 0.965 on ClinTox, 0.627
+against 0.638 on BACE, and 0.792 against 0.825 on BBBP), and the same ordering
+holds for the MCC. On ClinTox the comparison is not uniform: its MCC (0.542) is
+lower than at $k=20$ (0.552), whereas its balanced accuracy is higher (0.901
+against 0.895), because the \texttt{variable} setting operates at a higher
+sensitivity (0.944 against 0.915) at the cost of specificity (0.858 against
+0.874).} In terms of ranking
 quality, a support-set size selected per dataset is therefore preferable to
-mixing sizes within a single run. The AUC-ROC penalty for mixing ranges from
-0.013 on ClinTox to 0.045 on BACE, the dataset on which only the smallest
-support set carries a measurable signal.
+mixing sizes within a single run. \revmod{The AUC-ROC penalty for mixing ranges
+from 0.011 on BACE to 0.033 on BBBP, and is of the same order as the variation
+between neighbouring fixed sizes, so the cost of not fixing $k$ is modest rather
+than disqualifying.}
 
 Finally, the configurations selected by the search differ systematically across
-tasks. For the three configurations of Table~\ref{tab:scope_results} the
-compressor--metric subsets are: on BACE ($k=3$), compressor \{gzip\} with
-metrics \{NCD, CLM\}; on BBBP ($k=10$), the full compressor family \{bz2, zlib,
-gzip\} with CDM alone; and on ClinTox ($k=20$), \{bz2, zlib\} with \{CDM, CLM\}.
-None of these configurations activates all three metrics simultaneously. Over
-the whole sweep the preference is consistent at the level of the metric rather
-than of the compressor. CDM alone is selected in all eight BBBP settings; NCD
-enters six of the eight BACE configurations, the exceptions ($k=5$ and $k=8$)
-selecting CDM; and every ClinTox configuration includes CDM or CLM, with NCD
-appearing only jointly with both ($k=15$ and \texttt{variable}). The compressor
-subsets, by contrast, change from one setting to the next within each dataset.
-These subsets are the \texttt{arg\,max} of the search objective (balanced
-accuracy, 30\% search split) over the 49 configurations enumerated per
-support-set size; only the
-choice of $k$ reported in Table~\ref{tab:scope_results} is made on the test
-split.
+tasks. \revmod{For the three configurations of Table~\ref{tab:scope_results} the
+compressor--metric subsets are: on BACE, compressor \{gzip\} with the metric
+\{NCD\}; on BBBP, \{gzip\} with \{CDM\}; and on ClinTox, \{bz2\} with the full
+metric family \{NCD, CDM, CLM\}. Each dataset thus selects a single compressor,
+and only ClinTox activates all three metrics. Over the whole sweep the
+preference is consistent at the level of the metric rather than of the
+compressor. NCD is selected in all eight BACE settings, and in no other dataset
+does a single metric recur with that regularity; CDM enters six of the eight
+BBBP settings and six of the eight ClinTox settings, the ClinTox exception at
+$k=5$ selecting NCD alone. The compressor subsets are stable within ClinTox,
+where bz2 is present in all eight settings, and within BACE, where gzip is, but
+change from one setting to the next on BBBP. These subsets are the
+\texttt{arg\,max} of the search objective (MCC on ClinTox and BBBP, AUC-ROC on
+BACE; 30\% search split) over the 49 configurations enumerated per support-set
+size, and the choice of $k$ reported in Table~\ref{tab:scope_results} is made by
+the same criterion across support-set sizes, so no quantity in this table is
+selected on the test split.}
 
 \subsection{Ablation Study}\label{subsec:ablation}
-
