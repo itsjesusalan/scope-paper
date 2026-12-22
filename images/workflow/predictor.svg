@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1700 690" width="1700" height="690" role="img" aria-labelledby="t" font-family="Helvetica, Arial, 'Liberation Sans', sans-serif" font-size="23" fill="#000" xmlns:c2pa="http://c2pa.org/manifest">
+  <title id="t">SCoPE-V2: normalized scores and ensemble voting</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.6 L10,5 L0,9.4 L2.4,5 Z" fill="#333"/></marker>
+    <style>
+      .input    { fill:#f9f9f9; stroke:#333; stroke-width:2.5 }
+      .process  { fill:#fdeee7; stroke:#e07b54; stroke-width:2.5 }
+      .metric   { fill:#fbe9ed; stroke:#cb4563; stroke-width:2.5 }
+      .decision { fill:#f3e8f0; stroke:#7a2f6b; stroke-width:2.5 }
+      .output   { fill:#efdfe8; stroke:#9a3670; stroke-width:3.5 }
+      .panel    { fill-opacity:.38; stroke-opacity:.55; stroke-width:2.2 }
+      .chip     { fill:#fff; stroke:#e07b54; stroke-width:1.5 }
+      .card     { fill:#fff; stroke:#333; stroke-width:2.2 }
+      .cell     { fill:#fff; stroke:#cb4563; stroke-opacity:.35; stroke-width:1.5 }
+      .v0 { fill:#f9e2e2; stroke:#de5d5c; stroke-width:2.8 }  .v1 { fill:#efdfe8; stroke:#9a3670; stroke-width:2.8 }
+      .f0 { fill:#b5413f }  .f1 { fill:#9a3670 }  .fK { fill:#5f6770 }
+      .g        { fill:#5f6770 }
+      .edge     { fill:none; stroke:#333; stroke-width:2.5; stroke-linejoin:round; marker-end:url(#arrow) }
+      .mid      { text-anchor:middle }
+      .b        { font-weight:700 }
+      .h        { font-weight:700; font-size:26px }
+      .i        { font-style:italic }
+      .sub      { font-size:17px }
+      .mono     { font-family:Menlo, Consolas, 'DejaVu Sans Mono', monospace; font-size:21px }
+    </style>
+  </defs>
+  <rect width="1700" height="690" fill="#fff"/>
+  <rect class="process panel" x="20" y="30" width="330" height="630" rx="22"/>
+  <text class="mid h" x="185.0" y="78">Dissimilarity tensors</text>
+  <text class="b" x="45" y="144"><tspan class="i">B</tspan></text>
+  <rect x="110" y="105" width="30" height="30" fill="#edac7e" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="105" width="30" height="30" fill="#cd4f64" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="135" width="30" height="30" fill="#eb9c74" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="135" width="30" height="30" fill="#c64766" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="105" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <text class="" x="190" y="144">|<tspan class="i">C</tspan>| × |<tspan class="i">M</tspan>| × 1</text>
+  <text class="mid" x="140" y="232"><tspan class="i">x</tspan><tspan class="i sub" dy="5">1</tspan></text>
+  <text class="mid" x="250" y="232"><tspan class="i">x</tspan><tspan class="i sub" dy="5">2</tspan></text>
+  <text class="f0" x="45" y="288"><tspan class="i">D</tspan><tspan class="i sub" dy="5">0</tspan></text>
+  <rect x="110" y="250" width="30" height="30" fill="#e88568" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="250" width="30" height="30" fill="#c24268" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="280" width="30" height="30" fill="#e77e65" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="280" width="30" height="30" fill="#b63e6a" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="250" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <rect x="220" y="250" width="30" height="30" fill="#e88969" stroke="#fff" stroke-width="1.5"/>
+  <rect x="250" y="250" width="30" height="30" fill="#a73a6d" stroke="#fff" stroke-width="1.5"/>
+  <rect x="220" y="280" width="30" height="30" fill="#e46c5e" stroke="#fff" stroke-width="1.5"/>
+  <rect x="250" y="280" width="30" height="30" fill="#a6396d" stroke="#fff" stroke-width="1.5"/>
+  <rect x="220" y="250" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <text class="f1" x="45" y="388"><tspan class="i">D</tspan><tspan class="i sub" dy="5">1</tspan></text>
+  <rect x="110" y="350" width="30" height="30" fill="#ea936f" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="350" width="30" height="30" fill="#bb3f69" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="380" width="30" height="30" fill="#e88969" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="380" width="30" height="30" fill="#ad3c6c" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="350" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <rect x="220" y="350" width="30" height="30" fill="#e98c6b" stroke="#fff" stroke-width="1.5"/>
+  <rect x="250" y="350" width="30" height="30" fill="#bf4068" stroke="#fff" stroke-width="1.5"/>
+  <rect x="220" y="380" width="30" height="30" fill="#e67963" stroke="#fff" stroke-width="1.5"/>
+  <rect x="250" y="380" width="30" height="30" fill="#b33d6b" stroke="#fff" stroke-width="1.5"/>
+  <rect x="220" y="350" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <text class="fK" x="45" y="530"><tspan class="i">D</tspan><tspan class="i sub" dy="5">K</tspan></text>
+  <rect x="110" y="492" width="30" height="30" fill="#e4705f" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="492" width="30" height="30" fill="#a83a6d" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="522" width="30" height="30" fill="#ba3f69" stroke="#fff" stroke-width="1.5"/>
+  <rect x="140" y="522" width="30" height="30" fill="#9b366f" stroke="#fff" stroke-width="1.5"/>
+  <rect x="110" y="492" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <rect x="220" y="492" width="30" height="30" fill="#d45761" stroke="#fff" stroke-width="1.5"/>
+  <rect x="250" y="492" width="30" height="30" fill="#923470" stroke="#fff" stroke-width="1.5"/>
+  <rect x="220" y="522" width="30" height="30" fill="#b43d6a" stroke="#fff" stroke-width="1.5"/>
+  <rect x="250" y="522" width="30" height="30" fill="#943470" stroke="#fff" stroke-width="1.5"/>
+  <rect x="220" y="492" width="60" height="60" fill="none" stroke="#7a2f6b" stroke-width="1.5"/>
+  <circle cx="195" cy="440" r="3" fill="#333"/>
+  <circle cx="195" cy="451" r="3" fill="#333"/>
+  <circle cx="195" cy="462" r="3" fill="#333"/>
+  <text class="mid" x="185" y="618">|<tspan class="i">C</tspan>| × |<tspan class="i">M</tspan>| × |<tspan class="i">S</tspan><tspan class="i sub" dy="5">k</tspan><tspan dy="-5">|</tspan></text>
+  <path class="edge" d="M350,365 H398"/>
+  <rect class="metric panel" x="400" y="30" width="830" height="630" rx="22"/>
+  <text class="mid h" x="815.0" y="78">Normalized scores and votes</text>
+  <text class="mid" x="705" y="155"><tspan class="i">s</tspan><tspan class="i sub" dy="5">k</tspan><tspan dy="-5">  =</tspan></text>
+  <path d="M749,106 V194 M921,106 V194 M761,149 H909" stroke="#000" stroke-width="2" fill="none"/>
+  <text class="mid" x="835" y="136"><tspan class="i">D</tspan><tspan class="i sub" dy="5">k</tspan><tspan dy="-5"> − </tspan><tspan class="i">B</tspan></text>
+  <text class="mid" x="835" y="180">1 − <tspan class="i">B</tspan></text>
+  <text class="" x="450" y="248"><tspan class="b">predictor</tspan></text>
+  <text class="mid f0" x="705" y="248"><tspan class="i">k</tspan> = 0</text>
+  <text class="mid f1" x="835" y="248"><tspan class="i">k</tspan> = 1</text>
+  <text class="mid fK" x="1015" y="248"><tspan class="i">k</tspan> = <tspan class="i">K</tspan></text>
+  <text class="mid" x="1155" y="248"><tspan class="b">vote</tspan></text>
+  <text class="" x="450" y="300"><tspan class="i">C</tspan><tspan class="i sub" dy="5">1</tspan><tspan dy="-5"> · NCD · </tspan><tspan class="i">x</tspan><tspan class="i sub" dy="5">1</tspan></text>
+  <rect class="cell" x="655" y="268" width="100" height="48" rx="8"/>
+  <text class="mid g" x="705" y="300">0.22</text>
+  <rect class="v1" x="785" y="268" width="100" height="48" rx="8"/>
+  <text class="mid" x="835" y="300"><tspan class="b">0.14</tspan></text>
+  <rect class="cell" x="965" y="268" width="100" height="48" rx="8"/>
+  <text class="mid g" x="1015" y="300">0.33</text>
+  <text class="mid" x="925" y="299">⋯</text>
+  <path class="edge" d="M1070,292 H1125"/>
+  <rect class="v1" x="1127" y="272" width="56" height="40" rx="20"/>
+  <text class="mid" x="1155" y="300"><tspan class="b">1</tspan></text>
+  <text class="" x="450" y="364"><tspan class="i">C</tspan><tspan class="i sub" dy="5">1</tspan><tspan dy="-5"> · NCD · </tspan><tspan class="i">x</tspan><tspan class="i sub" dy="5">2</tspan></text>
+  <rect class="cell" x="655" y="332" width="100" height="48" rx="8"/>
+  <text class="mid g" x="705" y="364">0.20</text>
+  <rect class="v1" x="785" y="332" width="100" height="48" rx="8"/>
+  <text class="mid" x="835" y="364"><tspan class="b">0.18</tspan></text>
+  <rect class="cell" x="965" y="332" width="100" height="48" rx="8"/>
+  <text class="mid g" x="1015" y="364">0.45</text>
+  <text class="mid" x="925" y="363">⋯</text>
+  <path class="edge" d="M1070,356 H1125"/>
+  <rect class="v1" x="1127" y="336" width="56" height="40" rx="20"/>
+  <text class="mid" x="1155" y="364"><tspan class="b">1</tspan></text>
+  <text class="" x="450" y="428"><tspan class="i">C</tspan><tspan class="i sub" dy="5">1</tspan><tspan dy="-5"> · CDM · </tspan><tspan class="i">x</tspan><tspan class="i sub" dy="5">1</tspan></text>
+  <rect class="v0" x="655" y="396" width="100" height="48" rx="8"/>
+  <text class="mid" x="705" y="428"><tspan class="b">0.11</tspan></text>
+  <rect class="cell" x="785" y="396" width="100" height="48" rx="8"/>
+  <text class="mid g" x="835" y="428">0.17</text>
+  <rect class="cell" x="965" y="396" width="100" height="48" rx="8"/>
+  <text class="mid g" x="1015" y="428">0.34</text>
+  <text class="mid" x="925" y="427">⋯</text>
+  <path class="edge" d="M1070,420 H1125"/>
+  <rect class="v0" x="1127" y="400" width="56" height="40" rx="20"/>
+  <text class="mid" x="1155" y="428"><tspan class="b">0</tspan></text>
+  <text class="" x="450" y="556"><tspan class="i">C</tspan><tspan class="i sub" dy="5">2</tspan><tspan dy="-5"> · CDM · </tspan><tspan class="i">x</tspan><tspan class="i sub" dy="5">2</tspan></text>
+  <rect class="cell" x="655" y="524" width="100" height="48" rx="8"/>
+  <text class="mid g" x="705" y="556">0.31</text>
+  <rect class="v1" x="785" y="524" width="100" height="48" rx="8"/>
+  <text class="mid" x="835" y="556"><tspan class="b">0.19</tspan></text>
+  <rect class="cell" x="965" y="524" width="100" height="48" rx="8"/>
+  <text class="mid g" x="1015" y="556">0.48</text>
+  <text class="mid" x="925" y="555">⋯</text>
+  <path class="edge" d="M1070,548 H1125"/>
+  <rect class="v1" x="1127" y="528" width="56" height="40" rx="20"/>
+  <text class="mid" x="1155" y="556"><tspan class="b">1</tspan></text>
+  <circle cx="520" cy="473" r="3" fill="#333"/>
+  <circle cx="520" cy="484" r="3" fill="#333"/>
+  <circle cx="520" cy="495" r="3" fill="#333"/>
+  <circle cx="705" cy="473" r="3" fill="#333"/>
+  <circle cx="705" cy="484" r="3" fill="#333"/>
+  <circle cx="705" cy="495" r="3" fill="#333"/>
+  <circle cx="835" cy="473" r="3" fill="#333"/>
+  <circle cx="835" cy="484" r="3" fill="#333"/>
+  <circle cx="835" cy="495" r="3" fill="#333"/>
+  <circle cx="1015" cy="473" r="3" fill="#333"/>
+  <circle cx="1015" cy="484" r="3" fill="#333"/>
+  <circle cx="1015" cy="495" r="3" fill="#333"/>
+  <circle cx="1155" cy="473" r="3" fill="#333"/>
+  <circle cx="1155" cy="484" r="3" fill="#333"/>
+  <circle cx="1155" cy="495" r="3" fill="#333"/>
+  <text class="mid" x="815" y="625">Row minimum = one vote (ties split)</text>
+  <path class="edge" d="M1230,365 H1278"/>
+  <rect class="decision panel" x="1280" y="30" width="400" height="630" rx="22"/>
+  <text class="mid h" x="1480.0" y="78">Votes per class</text>
+  <path d="M1315,330 H1645" stroke="#333" stroke-width="2"/>
+  <path d="M1338,330 V290.75 Q1338,278.75 1350,278.75 H1390 Q1402,278.75 1402,290.75 V330 Z" fill="#de5d5c"/>
+  <text class="mid" x="1370" y="268.8">25%</text>
+  <text class="mid f0" x="1370" y="361"><tspan class="i">k</tspan> = 0</text>
+  <path d="M1438,330 V188.25 Q1438,176.25 1450,176.25 H1490 Q1502,176.25 1502,188.25 V330 Z" fill="#9a3670"/>
+  <text class="mid" x="1470" y="166.2"><tspan class="b">75%</tspan></text>
+  <text class="mid f1" x="1470" y="361"><tspan class="i">k</tspan> = 1</text>
+  <text class="mid" x="1595" y="320.0">0%</text>
+  <text class="mid fK" x="1595" y="361"><tspan class="i">k</tspan> = <tspan class="i">K</tspan></text>
+  <text class="mid" x="1534" y="320">⋯</text>
+  <path class="edge" d="M1480,378 V424"/>
+  <circle class="output" cx="1480" cy="511" r="84"/>
+  <circle class="output" cx="1480" cy="511" r="73"/>
+  <text class="mid" x="1480" y="484"><tspan class="b">Predicted</tspan></text>
+  <text class="mid b f1" x="1480" y="522" style="font-size:30px"><tspan class="i">ŷ</tspan> = 1</text>
+  <text class="mid" x="1480" y="554">75%</text>
+  <text class="mid" x="1480" y="642"><tspan class="b">Tie?</tspan> highest mean normalized 1/<tspan class="i">s</tspan></text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3Yjc4YmZkOS1lMzA5LTQ0ZWEtYTc1MC0zZmJhYTk4YWQ1NWYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJV3kVAZ0EBtGWEkLgNKzwQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo5OGZlMDdmMS04MGY0LTRiNmEtYWU0Ni05Yzg4NzVjZGJlYjhscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoqjk900Qx5hCjQ5ih7eom3wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggi73dRs/LjQwaYThCrC73g8suBssIVdoqXdzFA8XpgMCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaLGrWwFDA6bI4ondeK2uQ2wAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIEj2z4FJYMopj5XZkd2S+Kt2fS9h5DxORU+V+zWq7mhAZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTL0Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjdiNzhiZmQ5LWUzMDktNDRlYS1hNzUwLTNmYmFhOThhZDU1Zi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjA0ZjRjMmViLWI0NWQtNGQ3MC04OGE3LWE4YjA0NWE0Nzg0YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCLvd1Gz8uNDBphOEKsLveDyy4GywhV2ipd3MUDxemAwKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggworABYcQkbPjHUhiPiKNgFjBlic2O0t6sSAceEAluLyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggLuLXpGILq8SeLb7+DPrCNCoLSHpjKOzthEcVW2W5mcV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQBxZnkkDXkrCdvOKxmhIe5JdRgTUlhAewiIj1taSJAOqDIqY0KMU7l9KMDfUwF81gCUKNv9SlVBSyhbPv8dTJks=</c2pa:manifest></metadata></svg>
